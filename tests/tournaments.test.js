@@ -17,7 +17,7 @@ test("accepts every valid table, including ties and the seven solutions of 2020"
 });
 
 test("distinguishes missing cells, incompatible pairs and impossible conditions", () => {
-  const task = tasks[0];
+  const task = tasks.find(t => t.year === 2015);
   const board = initialBoard(task);
   board[0][1] = 3;
   assert.equal(check(task, board).empty.length, 11);
@@ -34,9 +34,10 @@ test("distinguishes missing cells, incompatible pairs and impossible conditions"
 });
 
 test("finds a joint contradiction even if each condition alone is still possible", () => {
-  const board = initialBoard(tasks[1]);
+  const task = tasks.find(t => t.year === 2016);
+  const board = initialBoard(task);
   board[0][2] = 1;
-  const result = check(tasks[1], board);
+  const result = check(task, board);
   assert.equal(result.joint, true);
   assert.deepEqual(result.broken, [0, 1]);
 });

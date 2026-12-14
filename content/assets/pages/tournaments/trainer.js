@@ -1,4 +1,4 @@
-import { names, tasks } from "./tasks.js";
+import { names, tasks } from "./tasks.js?v=2";
 import { initialBoard, check, standings, scores } from "./engine.js";
 
 const get = id => document.getElementById(id);
@@ -128,7 +128,7 @@ function clearFeedback() {
 function updateProgress() {
   get("progress").textContent = "Решено " + states.filter(s => s.solved).length + " из " + tasks.length;
   for (const [i, option] of Array.from(picker.options).entries()) {
-    option.text = (states[i].solved ? "✓ " : "") + "№" + tasks[i].number + " · " + tasks[i].year + " год";
+    option.text = (states[i].solved ? "✓ " : "") + tasks[i].year + " год";
   }
 }
 
