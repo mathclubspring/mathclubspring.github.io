@@ -1,0 +1,47 @@
+---
+title: Турнирные таблицы
+layout: layouts/page.njk
+permalink: /games/tournaments/index.html
+published: true
+---
+<link rel="stylesheet" href="/assets/pages/tournaments/trainer.css">
+<div class="tournament" id="tournament" hidden>
+  <div class="turns">
+    <select aria-label="Выбери задачу" id="task"></select>
+    <span id="progress"></span>
+    <button id="prev" aria-label="Предыдущая задача">←</button>
+    <button id="next" aria-label="Следующая задача">→</button>
+  </div>
+  <p class="intro">В турнире по настольному футболу каждая команда сыграла с каждой по одному разу. Запиши очки команды из строки в столбце её соперника. Для каждого матча заполни обе клетки.</p>
+  <div class="play">
+    <section class="conditions">
+      <h2>Условия</h2>
+      <p id="note" hidden></p>
+      <ul id="rules"></ul>
+      <div class="help">
+        <button id="hint" aria-controls="hints">Подсказка</button>
+        <div id="hints" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="sheet">
+      <table id="board" aria-label="Результаты матчей"></table>
+      <p class="input-guide" id="guide">Выбери клетку и нажми число.</p>
+      <div class="keys" aria-label="Очки за матч">
+        <button data-score="0"><b>0</b>Поражение</button>
+        <button data-score="1"><b>1</b>Ничья</button>
+        <button data-score="3"><b>3</b>Победа</button>
+        <button data-score=""><b>⌫</b>Стереть</button>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="check">Проверить</button>
+        <button id="undo">Отменить ход</button>
+        <button id="reset">Сначала</button>
+      </div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+      <button id="continue" hidden>Следующая задача →</button>
+    </section>
+  </div>
+</div>
+<noscript>Для тренажёра включи JavaScript в браузере.</noscript>
+<script type="module" src="/assets/pages/tournaments/trainer.js"></script>

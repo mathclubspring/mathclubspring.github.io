@@ -1,0 +1,169 @@
+main:has(.tournament) {
+  padding-block: 2rem 3rem;
+}
+article:has(.tournament) h1 {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  margin-bottom: 1rem;
+}
+.tournament {
+  --ink: #193e37;
+  --deep: #075d4a;
+  --edge: #c4d6ce;
+  color: var(--ink);
+  line-height: 1.45;
+  font-size: .92rem;
+}
+.tournament p { margin: 0; }
+.tournament :is(button, select, input) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--edge);
+  background: white;
+  border-radius: .5rem;
+  padding: .45rem .6rem;
+  min-height: 42px;
+  cursor: pointer;
+}
+.tournament :is(button, select):focus-visible {
+  outline: 3px solid #197461;
+}
+.tournament button:disabled { opacity: .46; cursor: default; }
+.tournament button:not(:disabled):hover { background: #e6f3eb; }
+.tournament .turns, .tournament .actions, .tournament .keys {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.tournament .turns { flex-wrap: wrap; }
+.tournament .turns button { width: 44px; font-size: 1.2rem; line-height: 1; }
+.tournament #task { font-weight: 650; color: var(--deep); }
+.tournament #progress { margin-right: auto; font-size: .82rem; padding-left: .3rem; }
+.tournament .intro { margin: 1rem 0 1.2rem; }
+.tournament .play {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 1.15rem;
+}
+.tournament h2 { margin: 0 0 .45rem; font-size: 1.24rem; }
+.tournament #note { margin-bottom: .6rem; font-weight: 600; }
+.tournament ul { margin: 0 0 .85rem; padding: 0; list-style: none; }
+.tournament li {
+  padding: .28rem .4rem .28rem .65rem;
+  border-left: 3px solid var(--edge);
+}
+.tournament #hint { border-color: #b89446; background: #fff6db; color: #70480e; }
+.tournament #hints p {
+  margin-top: .5rem;
+  padding: .55rem .65rem;
+  background: #fff6db;
+  border-radius: .5rem;
+  color: #604419;
+}
+.tournament #board {
+  display: table;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: .86rem;
+  margin: 0;
+  overflow: visible;
+}
+.tournament :is(th,td) {
+  padding: 0;
+  border: none;
+  text-align: center;
+  vertical-align: middle;
+}
+.tournament thead th { padding-block: .35rem; }
+.tournament th:first-child { width: 25%; text-align: left; }
+.tournament th:last-child { width: 13%; font-size: .73rem; }
+.tournament .diagonal {
+  background: repeating-linear-gradient(135deg,#edf2ef 0 4px,#e0e9e4 4px 6px);
+  color: #6a7b72;
+  border-radius: .35rem;
+}
+.tournament .points { font-weight: 700; color: var(--deep); }
+.tournament #board input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: clamp(42px, 6vw, 54px);
+  font-size: 1.12rem;
+  font-weight: 650;
+  text-align: center;
+  padding: 0;
+  border-radius: .35rem;
+  border-color: #96b1a6;
+  caret-color: transparent;
+}
+.tournament #board input[data-value="3"] { background: #def1e7; color: #08593d; }
+.tournament #board input[data-value="1"] { background: #e6f0fb; color: #214e80; }
+.tournament #board input[data-value="0"] { background: #f0f0f2; color: #484756; }
+.tournament #board input.hinted { box-shadow: inset 0 0 0 3px #d39720; }
+.tournament #board input.blank { background: #fffae9; border: 2px dashed #aa7b27; }
+.tournament #board input.wrong, .tournament .wrong {
+  background: #ffebe8;
+  color: #8d211b;
+  border-color: #bf352c;
+}
+.tournament #board input.wrong {
+  box-shadow: inset 0 0 0 2px #bf352c;
+}
+.tournament .wrong::before { content: "! "; font-weight: 800; }
+.tournament #board input:is(.selected,:focus-visible) {
+  outline: 3px solid #0a6b55;
+  outline-offset: 0;
+  position: relative;
+  z-index: 1;
+}
+.tournament .input-guide { font-size: .8rem; margin: .65rem 0 .4rem; }
+.tournament .keys button {
+  flex: 1 1 0;
+  font-size: clamp(.65rem, 1.8vw, .74rem);
+  padding: .35rem .1rem;
+}
+.tournament .keys b { display: block; font-size: 1.16rem; }
+.tournament .keys [data-score="3"] { background: #def1e7; }
+.tournament .keys [data-score="1"] { background: #e6f0fb; }
+.tournament .keys [data-score="0"] { background: #f0f0f2; }
+.tournament .actions { margin-top: .85rem; flex-wrap: wrap; }
+.tournament .actions button { font-size: .8rem; flex-grow: 1; }
+.tournament :is(#check,#continue) {
+  color: white;
+  background: var(--deep);
+  font-weight: 600;
+  border-color: var(--deep);
+}
+.tournament :is(#check,#continue):hover { background: #064636; }
+.tournament #questions label { display: block; padding: .45rem; margin-top: .55rem; }
+.tournament #questions select { display: block; width: 100%; margin-top: .3rem; }
+.tournament #feedback:not(:empty) {
+  border-radius: .5rem;
+  padding: .6rem;
+  margin-top: .65rem;
+  font-size: .84rem;
+  background: var(--color-green-wash);
+}
+.tournament #feedback.error { color: #8d211b; background: #ffebe8; }
+.tournament #feedback p + p { margin-top: .3rem; }
+.tournament #continue { margin-top: .6rem; }
+@media (max-width: 760px) {
+  .tournament .play { grid-template-columns: 1fr; gap: .5rem; }
+  .tournament .sheet { min-width: 0; }
+  .tournament { font-size: .87rem; }
+  .tournament #board { font-size: clamp(.7rem, 3.65vw, .88rem); }
+  .tournament #board th:last-child { font-size: .66rem; }
+  .tournament :is(.keys,.actions) { gap: .22rem; }
+  .tournament .actions button { font-size: .76rem; padding: .4rem; }
+  .tournament .turns { gap: .25rem; }
+  .tournament #progress { font-size: .76rem; }
+  .tournament #task { padding-inline: .35rem; }
+  .tournament li { padding-block: .15rem; }
+  .tournament .intro { margin-block: .75rem; }
+}
+@media (max-width: 395px) {
+  .tournament #progress { order: 4; flex-basis: 100%; padding: 0; }
+  .tournament #task { margin-right: auto; }
+  .tournament #board { border-spacing: 2px; }
+  .tournament .keys button:first-child { flex-grow: 1.3; }
+}
