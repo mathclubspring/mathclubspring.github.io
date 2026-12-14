@@ -1,4 +1,4 @@
-import { names, tasks } from "./tasks.js?v=2";
+import { names, tasks } from "./tasks.js?v=3";
 import { initialBoard, check, standings, scores } from "./engine.js";
 
 const get = id => document.getElementById(id);
