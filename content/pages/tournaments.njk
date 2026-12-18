@@ -1,9 +1,19 @@
 ---
 title: Турнирные таблицы
+gameUrl: https://mathclub-games.website.yandexcloud.net/tournaments/
+preview:
+  description: Найди ошибку в таблице первого турнира и восстанови результаты ещё семи. Если застрянешь, открой подсказку и проверь свой ход.
+  image: https://mathclub-games.website.yandexcloud.net/tournaments/preview.png
+  alt: В таблице четырёх команд пропущено число очков команды Б в матче с Г. У команды Г за этот матч 3 очка.
 layout: layouts/page.njk
 permalink: /games/tournaments/index.html
 published: true
 ---
+<script>
+  if (location.hostname === "mathclubspring.github.io") {
+    location.replace("{{ gameUrl }}" + location.search + location.hash);
+  }
+</script>
 <link rel="stylesheet" href="/assets/pages/tournaments/trainer.css">
 <div class="tournament" id="tournament" hidden>
   <div class="turns">

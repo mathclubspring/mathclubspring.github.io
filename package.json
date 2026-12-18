@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
+    "build:tournaments": "npm run build && node scripts/build-tournaments.mjs",
     "dev": "eleventy --serve",
     "start": "eleventy --serve"
   },

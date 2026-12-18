@@ -42,3 +42,9 @@ npm run build
 Готовые HTML-файлы появятся в `_site/`.
 
 Единственная зависимость проекта — Eleventy. Markdown, front matter, шаблоны, коллекции и локальный сервер работают его стандартными средствами.
+
+## Турнирные таблицы на Яндексе
+
+Команда `npm run build:tournaments` собирает сайт и готовит самостоятельную версию тренажёра в `_yandex/tournaments/`. Загрузите содержимое этого каталога в `s3://mathclub-games/tournaments/`, начиная с ресурсов и заканчивая `index.html`. Для файлов JS укажите тип `text/javascript`, для CSS — `text/css`, для HTML — `text/html`. При автоматическом определении типов утилита `yc` может назначить им `text/plain`.
+
+После обновления проверьте [тренажёр на Яндексе](https://mathclub-games.website.yandexcloud.net/tournaments/) и переход по [старой ссылке на 2018 год](https://mathclubspring.github.io/games/tournaments/#2018). Публикация через GitHub Pages обновляет только основной сайт.

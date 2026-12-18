@@ -41,4 +41,4 @@ show_in_nav: true
 
 Найди ошибку в протоколе 2014 года и заполни таблицы следующих семи турниров по подсказкам о победах, ничьих и поражениях.
 
-<p class="primary-action"><a href="/games/tournaments/">Открыть тренажёр «Турнирные таблицы»</a></p>
+<p class="primary-action"><a href="https://mathclub-games.website.yandexcloud.net/tournaments/">Открыть тренажёр «Турнирные таблицы»</a></p>
